@@ -5,24 +5,220 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>SANA X RAFIA — Edits & Previews</title>
 
- body::before {
-  content: "";
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.6) 2px, transparent 2px);
-  background-size: 50px 50px;
-  animation: sparkle 4s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.2;
-}
+  <style>
+    /* base reset */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial}
+    html,body{height:100%}
+    body{
+      min-height:100%;
+      background: linear-gradient(135deg,#06060a 10%, #131217 100%);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
 
-@keyframes sparkle {
-  0% { background-position: 0 0, 0 0; }
-  50% { background-position: 25px 25px, -25px -25px; }
-  100% { background-position: 0 0, 0 0; }
-}
+    /* page container */
+    .card{
+      width:100%;
+      max-width:920px;
+      background: rgba(10,10,12,0.72);
+      border-radius:14px;
+      padding:20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
 
+    /* top row: avatar + info */
+    .top {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .avatar {
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      overflow:hidden;
+      flex:0 0 auto;
+      border:3px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg,#222,#111);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .avatar img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .info { flex:1; min-width:0 }
+    h1 {
+      font-size:20px;
+      color:#ffd0ea;
+      margin-bottom:6px;
+      line-height:1.05;
+      letter-spacing:0.2px;
+    }
+    p.bio {
+      color:#d6d4dd;
+      font-size:15px;
+      line-height:1.4;
+      margin-bottom:8px;
+      word-wrap:break-word;
+    }
+
+    /* small read-only note */
+    .note {
+      display:inline-block;
+      background: rgba(255,255,255,0.02);
+      color:#e9e6f1;
+      padding:8px 10px;
+      border-radius:9px;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* thumbnails (background presets) */
+    .thumbs {
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .thumb {
+      width:78px;
+      height:52px;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      cursor:pointer;
+      background:#0b0b0d;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      flex:0 0 auto;
+    }
+    .thumb img { width:100%;height:100%;object-fit:cover;display:block }
+
+    /* links area */
+    .links {
+      display:grid;
+      gap:10px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      margin-top:16px;
+    }
+    .links a {
+      display:block;
+      text-align:center;
+      text-decoration:none;
+      padding:12px;
+      border-radius:10px;
+      font-weight:700;
+      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
+      color:#000;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* preview gallery */
+    .previews {
+      margin-top:18px;
+    }
+    .previews h2 {
+      color:#ffd0ea;
+      font-size:18px;
+      margin-bottom:8px;
+    }
+    .preview-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+      gap:12px;
+    }
+    .preview-grid img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      background:#0b0b0d;
+    }
+    .preview-grid img:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* buy button style */
+    .buy-row {
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .price {
+      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
+      color:#000;
+      font-weight:800;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    .buy-btn {
+      background:#ff4da6;
+      color:#fff;
+      padding:10px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:800;
+      box-shadow: 0 10px 24px rgba(255,77,166,0.12);
+    }
+
+    footer {
+      margin-top:20px;
+      color:#cfcfd6;
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* lightbox for preview images */
+    #lightbox {
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,0.88);
+      z-index:2000;
+      padding:18px;
+    }
+    #lightbox img { max-width:100%; max-height:90vh; border-radius:10px; }
+
+    /* responsive rules */
+    @media (max-width:720px) {
+      .card{ padding:16px; border-radius:12px }
+      .top{ flex-direction:column; align-items:center; text-align:center; gap:12px }
+      .avatar{ width:96px; height:96px }
+      h1{ font-size:18px }
+      p.bio{ font-size:15px; padding:0 6px }
+      .preview-grid img{ height:140px }
+      .thumb{ width:68px; height:44px }
+      .links a{ padding:12px; font-size:15px }
+      .buy-row{ flex-direction:column; gap:8px; align-items:center }
+    }
+
+    @media (max-width:420px) {
+      body{ padding:10px }
+      .preview-grid{ display:flex; overflow-x:auto; gap:10px; padding-bottom:6px }
+      .preview-grid img{ flex:0 0 72%; height:160px }
+      .thumbs{ gap:8px }
+    }
+  </style>
 </head>
 <body>
   <div class="card" role="main">
@@ -34,9 +230,9 @@
 
       <div class="info">
         <h1>SANA X RAFIA</h1>
-        <p class="bio">Hi — I’m SANA. I create I love making edits and sharing my presets and all my used stuffs. check out all of them. .</p>
+        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and posters. Scroll to preview samples; for full downloads visit my Payhip store.</p>
 
-        <div class="note">stunning looking and smooth transitions containing presets.</div>
+        <div class="note">Preview images are display-only. Permanent files and purchases are handled by the owner.</div>
 
         <div class="thumbs" id="thumbs" aria-hidden="false"></div>
       </div>
@@ -50,8 +246,8 @@
     </div>
 
     <section class="previews" aria-label="previews section">
-      <h2>✨ Edits & presets)</h2>
-      <p style="color:#d6d4dd;font-size:14px;margin-bottom:12px">These all are my own presets that i often use to save my time hope you all like it too.</p>
+      <h2>✨ Edits & Posters (Previews)</h2>
+      <p style="color:#d6d4dd;font-size:14px;margin-bottom:12px">Tap any preview to enlarge. For full downloads & purchases, click the Payhip link below.</p>
 
       <div class="preview-grid" id="previewGrid">
         <img src="preview1.jpg" alt="Preview 1" onerror="this.style.display='none'">
@@ -61,12 +257,12 @@
       </div>
 
       <div class="buy-row">
-        <div class="price">starting From $1</div>
+        <div class="price">From $1</div>
         <a class="buy-btn" href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">View More on Payhip →</a>
       </div>
     </section>
 
-    <footer>Made by SANA • <small style="opacity:.9">purchase my all stuff only at 1$.</small></footer>
+    <footer>Made by SANA • <small style="opacity:.9">Upload new previews to the repo to show them here.</small></footer>
   </div>
 
   <!-- LIGHTBOX -->
@@ -129,6 +325,7 @@
   </script>
 </body>
 </html>
+
 
 
 
