@@ -59,13 +59,19 @@
     }
 
     .info { flex:1; min-width:0 }
-    h1 {
-      font-size:20px;
-      color:#ffd0ea;
-      margin-bottom:6px;
-      line-height:1.05;
-      letter-spacing:0.2px;
-    }
+   h1 {
+  font-size: 24px;
+  background: linear-gradient(90deg, #ff9ad8, #ffd0ea, #ff9ad8);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+  background-size: 200% auto;
+}
+@keyframes shine {
+  0% { background-position: 200% center; }
+  100% { background-position: 0 center; }
+}
+
     p.bio {
       color:#d6d4dd;
       font-size:15px;
@@ -230,9 +236,9 @@
 
       <div class="info">
         <h1>SANA X RAFIA</h1>
-        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and posters. Scroll to preview samples; for full downloads visit my Payhip store.</p>
+        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and templates in this page you will find what exacty you are looking for .</p>
 
-        <div class="note">Preview images are display-only. Permanent files and purchases are handled by the owner.</div>
+        <div class="note">these are my own created and used stufffs i often use them in my edits to save my precious time.</div>
 
         <div class="thumbs" id="thumbs" aria-hidden="false"></div>
       </div>
@@ -257,12 +263,12 @@
       </div>
 
       <div class="buy-row">
-        <div class="price">From $1</div>
+        <div class="price">Starting From $1</div>
         <a class="buy-btn" href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">View More on Payhip →</a>
       </div>
     </section>
 
-    <footer>Made by SANA • <small style="opacity:.9">Upload new previews to the repo to show them here.</small></footer>
+    <footer>Made by SANA • <small style="opacity:.9">Park Jimin's gur.</small></footer>
   </div>
 
   <!-- LIGHTBOX -->
@@ -325,6 +331,7 @@
   </script>
 </body>
 </html>
+
 
 
 
