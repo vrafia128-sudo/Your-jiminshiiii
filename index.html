@@ -3,183 +3,330 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>SANA X RAFIA • Edits & Previews</title>
- /* ---------- AVATAR + MOBILE FIX ---------- */
+  <title>SANA X RAFIA — Edits & Previews</title>
 
-/* ensure card sits above any background/video */
-.card {
-  position: relative;
-  z-index: 2;
-}
+  <style>
+    /* base reset */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial}
+    html,body{height:100%}
+    body{
+      min-height:100%;
+      background: linear-gradient(135deg,#06060a 10%, #131217 100%);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
 
-/* avatar: strong, responsive circle */
-.avatar{
-  width:140px !important;
-  height:140px !important;
-  min-width:96px;
-  border-radius:50% !important;
-  overflow:hidden;
-  border:3px solid rgba(255,255,255,0.08);
-  flex:0 0 auto;
-  background:linear-gradient(180deg,#222,#111);
-  display:block;
-}
-.avatar img{
-  width:100% !important;
-  height:100% !important;
-  object-fit:cover !important;   /* crop to fill without distortion */
-  display:block;
-  border-radius:50% !important;
-}
+    /* page container */
+    .card{
+      width:100%;
+      max-width:920px;
+      background: rgba(10,10,12,0.72);
+      border-radius:14px;
+      padding:20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
 
-/* Mobile: center avatar, ensure visible */
-@media (max-width:720px){
-  .top{
-    flex-direction:column !important;
-    align-items:center !important;
-    text-align:center !important;
-    gap:12px;
-  }
-  .avatar{
-    width:140px !important;
-    height:140px !important;
-    margin-bottom:10px;
-  }
-  .avatar img{
-    object-fit:cover !important;
-  }
-  h1{font-size:20px}
-  p.bio{font-size:15px; padding:0 12px}
-}
+    /* top row: avatar + info */
+    .top {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-bottom:14px;
+    }
 
+    .avatar {
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      overflow:hidden;
+      flex:0 0 auto;
+      border:3px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg,#222,#111);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .avatar img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .info { flex:1; min-width:0 }
+    h1 {
+      font-size:20px;
+      color:#ffd0ea;
+      margin-bottom:6px;
+      line-height:1.05;
+      letter-spacing:0.2px;
+    }
+    p.bio {
+      color:#d6d4dd;
+      font-size:15px;
+      line-height:1.4;
+      margin-bottom:8px;
+      word-wrap:break-word;
+    }
+
+    /* small read-only note */
+    .note {
+      display:inline-block;
+      background: rgba(255,255,255,0.02);
+      color:#e9e6f1;
+      padding:8px 10px;
+      border-radius:9px;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* thumbnails (background presets) */
+    .thumbs {
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .thumb {
+      width:78px;
+      height:52px;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      cursor:pointer;
+      background:#0b0b0d;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      flex:0 0 auto;
+    }
+    .thumb img { width:100%;height:100%;object-fit:cover;display:block }
+
+    /* links area */
+    .links {
+      display:grid;
+      gap:10px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      margin-top:16px;
+    }
+    .links a {
+      display:block;
+      text-align:center;
+      text-decoration:none;
+      padding:12px;
+      border-radius:10px;
+      font-weight:700;
+      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
+      color:#000;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* preview gallery */
+    .previews {
+      margin-top:18px;
+    }
+    .previews h2 {
+      color:#ffd0ea;
+      font-size:18px;
+      margin-bottom:8px;
+    }
+    .preview-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+      gap:12px;
+    }
+    .preview-grid img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+      background:#0b0b0d;
+    }
+    .preview-grid img:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* buy button style */
+    .buy-row {
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .price {
+      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
+      color:#000;
+      font-weight:800;
+      padding:8px 12px;
+      border-radius:10px;
+    }
+    .buy-btn {
+      background:#ff4da6;
+      color:#fff;
+      padding:10px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:800;
+      box-shadow: 0 10px 24px rgba(255,77,166,0.12);
+    }
+
+    footer {
+      margin-top:20px;
+      color:#cfcfd6;
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* lightbox for preview images */
+    #lightbox {
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,0.88);
+      z-index:2000;
+      padding:18px;
+    }
+    #lightbox img { max-width:100%; max-height:90vh; border-radius:10px; }
+
+    /* responsive rules */
+    @media (max-width:720px) {
+      .card{ padding:16px; border-radius:12px }
+      .top{ flex-direction:column; align-items:center; text-align:center; gap:12px }
+      .avatar{ width:96px; height:96px }
+      h1{ font-size:18px }
+      p.bio{ font-size:15px; padding:0 6px }
+      .preview-grid img{ height:140px }
+      .thumb{ width:68px; height:44px }
+      .links a{ padding:12px; font-size:15px }
+      .buy-row{ flex-direction:column; gap:8px; align-items:center }
+    }
+
+    @media (max-width:420px) {
+      body{ padding:10px }
+      .preview-grid{ display:flex; overflow-x:auto; gap:10px; padding-bottom:6px }
+      .preview-grid img{ flex:0 0 72%; height:160px }
+      .thumbs{ gap:8px }
+    }
+  </style>
 </head>
 <body>
-  <div class="card" role="main" aria-labelledby="main-title">
+  <div class="card" role="main">
     <div class="top">
       <div class="avatar" aria-hidden="false">
-        <!-- replace profile.jpg with your file in repo root -->
-        <img src="profile.jpg" alt="Sana's profile picture">
+        <!-- Replace profile.jpg with your uploaded file -->
+        <img src="profile.jpg" alt="Sana profile image">
       </div>
 
       <div class="info">
-        <h1 id="main-title">SANA X RAFIA</h1>
-        <p class="bio">Hi I’m SANA — I love making edits, sharing AE presets and fan content. here you will get your desired templates and aftereffect presets hope you will like these .</p>
+        <h1>SANA X RAFIA</h1>
+        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and posters. Scroll to preview samples; for full downloads visit my Payhip store.</p>
 
-        <div class="controls">
-          <span class="readonly-note">Preview images are for display only. Permanent files and downloads are managed by the owner.</span>
-        </div>
+        <div class="note">Preview images are display-only. Permanent files and purchases are handled by the owner.</div>
 
-        <div class="thumbs" id="thumbs" aria-label="Background presets">
-          <!-- JS will add tiny preview thumbs here -->
-        </div>
+        <div class="thumbs" id="thumbs" aria-hidden="false"></div>
       </div>
     </div>
 
-    <!-- Social / shop links -->
-    <div class="links" role="navigation" aria-label="Social links">
+    <div class="links" role="navigation" aria-label="social links">
       <a href="https://instagram.com/TAEHYUNG_GURLY" target="_blank" rel="noopener">Instagram</a>
       <a href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">Payhip</a>
       <a href="mailto:youremail@example.com">Email</a>
       <a href="https://youtube.com/@Mafiabitch-ot7SanaKhan" target="_blank" rel="noopener">YouTube</a>
     </div>
 
-    <!-- Previews gallery -->
-    <section class="previews" aria-label="My edits & posters">
-      <h2>✨ My Edits & Posters</h2>
-      <p>here you will get hd quality and smooth transitions presets used by me for any doubts connect me through my socials click <strong>View More on Payhip</strong>.</p>
+    <section class="previews" aria-label="previews section">
+      <h2>✨ Edits & Posters (Previews)</h2>
+      <p style="color:#d6d4dd;font-size:14px;margin-bottom:12px">Tap any preview to enlarge. For full downloads & purchases, click the Payhip link below.</p>
 
       <div class="preview-grid" id="previewGrid">
-        <!-- Placeholders — JS will also add if missing -->
-        <img src="preview1.jpg" alt="preview 1" onerror="this.style.display='none'">
-        <img src="preview2.jpg" alt="preview 2" onerror="this.style.display='none'">
-        <img src="preview3.jpg" alt="preview 3" onerror="this.style.display='none'">
-        <img src="poster1.jpg" alt="poster 1" onerror="this.style.display='none'">
+        <img src="preview1.jpg" alt="Preview 1" onerror="this.style.display='none'">
+        <img src="preview2.jpg" alt="Preview 2" onerror="this.style.display='none'">
+        <img src="preview3.jpg" alt="Preview 3" onerror="this.style.display='none'">
+        <img src="poster1.jpg" alt="Poster 1" onerror="this.style.display='none'">
       </div>
 
-      <div style="margin-top:12px;text-align:center">
+      <div class="buy-row">
+        <div class="price">From $1</div>
         <a class="buy-btn" href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">View More on Payhip →</a>
       </div>
     </section>
 
-    <!-- Optional video sale card (comment out if you don't use) -->
-    <!--
-    <div class="edits">
-      <div class="video-card">
-        <video id="editVideo" controls playsinline preload="metadata" poster="video-poster.jpg">
-          <source src="edit1.mp4" type="video/mp4">
-          Your browser doesn't support HTML5 video. Download <a href="edit1.mp4">here</a>.
-        </video>
-        <div class="price-row">
-          <div class="price">₹ 100</div>
-          <a class="buy-btn" href="https://payhip.com/YOUR_PRODUCT_LINK" target="_blank" rel="noopener">Buy this edit</a>
-        </div>
-      </div>
-    </div>
-    -->
-
-    <footer>Made by SANA • purchase my used presets at only 1$😉.</footer>
+    <footer>Made by SANA • <small style="opacity:.9">Upload new previews to the repo to show them here.</small></footer>
   </div>
 
-  <!-- LIGHTBOX (simple, local-only) -->
-  <div id="lightbox" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,0.85);z-index:9999">
-    <button id="lbClose" style="position:absolute;top:18px;right:18px;background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer">✕</button>
-    <img id="lbImg" src="" alt="preview" style="max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.6)">
+  <!-- LIGHTBOX -->
+  <div id="lightbox" aria-hidden="true">
+    <button id="lbClose" style="position:absolute;top:16px;right:16px;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer">✕</button>
+    <img id="lbImg" src="" alt="preview">
   </div>
 
   <script>
     (function(){
-      /* PRESETS (owner uploads these files to repo if they want backgrounds) */
-      const PRESETS = ['bg1.jpg','bg2.jpg','bg3.jpg']; // keep or change filenames
-
-      // add preset thumbnails (preview-only)
+      // preset filenames (owner uploads these to repo root)
+      const PRESETS = ['bg1.jpg','bg2.jpg','bg3.jpg'];
       const thumbsEl = document.getElementById('thumbs');
+      const previewGrid = document.getElementById('previewGrid');
+
+      // add small preset thumbnails (preview-only)
       PRESETS.forEach((fn,i)=>{
         const b = document.createElement('button');
-        b.className='thumb';
-        b.title = 'Preview background ' + (i+1);
-        b.setAttribute('aria-label','Preview background '+(i+1));
+        b.className = 'thumb';
         const im = document.createElement('img');
         im.src = fn;
-        im.alt = 'bg '+(i+1);
-        im.onerror = ()=>{ b.style.display='none'; };
+        im.alt = 'bg ' + (i+1);
+        im.onerror = ()=> b.style.display = 'none';
         b.appendChild(im);
-        b.addEventListener('click', ()=> { document.body.style.backgroundImage = `url("${fn}")`; });
+        b.addEventListener('click', ()=> document.body.style.backgroundImage = `url("${fn}")`);
         thumbsEl.appendChild(b);
       });
 
-      // Lightbox for preview images
-      const previewGrid = document.getElementById('previewGrid');
+      // lightbox interactions
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbClose = document.getElementById('lbClose');
 
-      // click any preview to open lightbox
-      Array.from(previewGrid.querySelectorAll('img')).forEach(img=>{
-        if(!img.src) return;
-        img.addEventListener('click', ()=>{
-          lbImg.src = img.src;
-          lb.style.display = 'flex';
-          lb.setAttribute('aria-hidden','false');
-        });
+      function openLightbox(src, alt='') {
+        lbImg.src = src;
+        lbImg.alt = alt;
+        lb.style.display = 'flex';
+        lb.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox(){
+        lb.style.display = 'none';
+        lb.setAttribute('aria-hidden','true');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      }
+      previewGrid.querySelectorAll('img').forEach(img=>{
+        img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
       });
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e)=> { if(e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeLightbox(); });
 
-      // close handlers
-      lbClose.addEventListener('click', closeLb);
-      lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLb(); });
-      function closeLb(){ lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; }
-
-      // add keyboard close
-      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLb(); });
-
-      // make preview-grid images clickable even if they were added later
-      // (in case user uploads new images, they will be visible automatically)
-      // already handled by direct listeners above for current images.
-
-      // small helper: avoid video autoplay issues on some phones; nothing special here
+      // accessibility: keyboard focus for thumbs
+      Array.from(document.querySelectorAll('.thumb')).forEach((t,i)=>{
+        t.setAttribute('tabindex','0');
+        t.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' ') document.body.style.backgroundImage = `url("${PRESETS[i]}")`; });
+      });
     })();
   </script>
 </body>
 </html>
+
+
 
 
 
