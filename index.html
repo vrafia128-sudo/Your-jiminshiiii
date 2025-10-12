@@ -22,54 +22,45 @@
       overflow-x:hidden;
     }
 
-    /* ---------- STAR FIELD (top-left subtle sparkles) ---------- */
-    /* placed behind the card (z-index:1) */
+    /* ---------- STAR FIELD (top-left) ---------- */
     .star-field {
       position: fixed;
-      top: 8px;
-      left: 8px;
-      width: 220px;
-      height: 220px;
+      top: 6px;
+      left: 6px;
+      width: 260px;
+      height: 260px;
       overflow: hidden;
       pointer-events: none;
       z-index: 1;
+      filter: drop-shadow(0 0 8px rgba(255,180,220,0.08));
     }
     .star {
-      position: absolute;
-      background: radial-gradient(circle, #fff 0%, rgba(255,220,240,0.9) 35%, transparent 60%);
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      opacity: 0;
-      animation: twinkle 3s infinite ease-in-out;
-      transform-origin: center;
-      filter: drop-shadow(0 0 6px rgba(255,180,220,0.12));
+      position:absolute;
+      width:4px;height:4px;border-radius:50%;
+      background: radial-gradient(circle, #fff 0%, rgba(255,240,255,0.95) 35%, transparent 65%);
+      opacity:0;
+      transform-origin:center;
+      animation: twinkle 3.6s infinite ease-in-out;
     }
     @keyframes twinkle {
-      0%,100% { opacity: 0; transform: scale(.6) translateY(0); }
-      40% { opacity: 1; transform: scale(1.05) translateY(-2px); }
-      80% { opacity: 0.35; transform: scale(.95) translateY(1px); }
+      0%,100% { opacity:0; transform: scale(.6) translateY(0); }
+      40% { opacity:1; transform: scale(1.05) translateY(-2px); }
+      80% { opacity:.45; transform: scale(.9) translateY(1px); }
     }
-    /* subtle drift of whole field */
-    .star-field { animation: drift 12s linear infinite alternate; }
-    @keyframes drift { 0% { transform: translate(0,0) } 100% { transform: translate(8px,8px) } }
-
-    /* reduce intensity on very small screens */
-    @media (max-width:420px){
-      .star-field{ opacity:0.9; transform: translateZ(0); width:160px; height:160px; }
-      .star { width:3px; height:3px; }
-    }
+    .star-field{ animation: drift 14s linear infinite alternate; }
+    @keyframes drift { 0%{ transform: translate(0,0) } 100%{ transform: translate(10px,10px) } }
+    @media (max-width:420px){ .star-field{ width:160px;height:160px; } .star{ width:3px;height:3px } }
 
     /* ---------- CARD / LAYOUT ---------- */
     .card{
       width:100%;
       max-width:920px;
-      background: rgba(10,10,12,0.80);
+      background: rgba(10,10,12,0.84);
       border-radius:14px;
       padding:20px;
       box-shadow: 0 10px 40px rgba(0,0,0,0.6);
       position:relative;
-      z-index:2; /* above the star field */
+      z-index:2; /* above star field */
     }
 
     .top {
@@ -89,28 +80,52 @@
       background:linear-gradient(180deg,#222,#111);
       box-shadow: 0 6px 18px rgba(0,0,0,0.45);
     }
-    .avatar img {
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-    }
+    .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
 
     .info { flex:1; min-width:0; }
+    /* shimmer + glitter combo for name */
     h1 {
       font-size:20px;
-      color:#ffd0ea;
       margin-bottom:6px;
       line-height:1.05;
       letter-spacing:0.2px;
+      position:relative;
+      display:inline-block;
+      color:#ffd0ea;
+      padding-right:6px;
     }
-    p.bio {
-      color:#d6d4dd;
-      font-size:15px;
-      line-height:1.4;
-      margin-bottom:8px;
-      word-wrap:break-word;
+
+    /* light sweep shimmer */
+    .shimmer {
+      background: linear-gradient(90deg, #ffd0ea 0%, #ffffff 30%, #ffd0ea 60%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: text-shimmer 3s linear infinite;
+      position:relative;
+      display:inline-block;
     }
+    @keyframes text-shimmer { 0%{ background-position:200% center } 100%{ background-position:-200% center } }
+
+    /* glitter inside text */
+    .glitter-text{ position:relative; display:inline-block; }
+    .glitter-text::before {
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 0px, rgba(255,240,250,0.7) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,220,240,0.9) 0px, rgba(255,200,230,0.18) 1px, transparent 3px);
+      background-size: 8px 8px, 12px 12px;
+      mix-blend-mode: screen;
+      opacity:0.95;
+      pointer-events:none;
+      animation: glitter-shift 1.6s linear infinite;
+      border-radius:2px;
+    }
+    @keyframes glitter-shift { 0%{ background-position:0 0,0 0 } 50%{ background-position:10px 6px,-8px -6px } 100%{ background-position:0 0,0 0 } }
+
+    p.bio { color:#d6d4dd; font-size:15px; line-height:1.4; margin-bottom:8px; word-wrap:break-word; }
 
     .note {
       display:inline-block;
@@ -122,96 +137,52 @@
       border:1px solid rgba(255,255,255,0.02);
     }
 
-    .thumbs {
-      display:flex;
-      gap:10px;
-      margin-top:12px;
-      flex-wrap:wrap;
-    }
-    .thumb {
-      width:78px;
-      height:52px;
-      border-radius:8px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,0.04);
-      cursor:pointer;
-      background:#0b0b0d;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
-      flex:0 0 auto;
-    }
+    .thumbs { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+    .thumb { width:78px; height:52px; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.04); cursor:pointer; background:#0b0b0d; box-shadow: 0 4px 12px rgba(0,0,0,0.35); flex:0 0 auto; }
     .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
 
-    .links {
-      display:grid;
-      gap:10px;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      margin-top:16px;
-    }
-    .links a {
-      display:block;
-      text-align:center;
-      text-decoration:none;
-      padding:12px;
-      border-radius:10px;
-      font-weight:700;
-      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
-      color:#000;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    }
+    .links { display:grid; gap:10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top:16px; }
+    .links a { display:block; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:700; background: linear-gradient(180deg,#ffd0ea,#ff9ad8); color:#000; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
 
     .previews { margin-top:18px; }
-    .previews h2 { color:#ffd0ea; font-size:18px; margin-bottom:8px; }
-    .preview-grid {
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
-      gap:12px;
-    }
-    .preview-grid img {
-      width:100%;
-      height:150px;
-      object-fit:cover;
-      border-radius:10px;
-      border:1px solid rgba(255,255,255,0.04);
-      transition: transform .18s ease, box-shadow .18s ease;
-      cursor:pointer;
-      background:#0b0b0d;
-    }
-    .preview-grid img:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
+    .preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+    .preview-grid img { width:100%; height:150px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,0.04); transition: transform .18s ease, box-shadow .18s ease; cursor:pointer; background:#0b0b0d; }
+    .preview-grid img:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 
-    .buy-row {
-      margin-top:12px;
-      display:flex;
-      gap:12px;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-    }
-    .price {
-      background: linear-gradient(180deg,#ffd0ea,#ff9ad8);
-      color:#000;
-      font-weight:800;
-      padding:8px 12px;
-      border-radius:10px;
-    }
-    .buy-btn {
-      background:#ff4da6;
-      color:#fff;
-      padding:10px 16px;
-      border-radius:10px;
-      text-decoration:none;
-      font-weight:800;
-      box-shadow: 0 10px 24px rgba(255,77,166,0.12);
-    }
+    .buy-row { margin-top:12px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .price { background: linear-gradient(180deg,#ffd0ea,#ff9ad8); color:#000; font-weight:800; padding:8px 12px; border-radius:10px; }
+    .buy-btn { background:#ff4da6; color:#fff; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:800; box-shadow: 0 10px 24px rgba(255,77,166,0.12); }
 
     footer { margin-top:20px; color:#cfcfd6; font-size:13px; text-align:center; }
 
-    #lightbox { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.88); z-index:2000; padding:18px; }
-    #lightbox img { max-width:100%; max-height:90vh; border-radius:10px; }
+    /* ---------- CUTIES ROW (bottom) ---------- */
+    .cuties {
+      position: fixed;
+      left: 50%;
+      bottom: 6px;
+      transform: translateX(-50%);
+      display:flex;
+      gap:10px;
+      align-items:flex-end;
+      z-index: 3;
+      pointer-events: none; /* don't block clicks */
+    }
+    .cutie {
+      width:56px; height:56px; display:block; pointer-events:none;
+      transform-origin:center;
+      will-change: transform;
+    }
+    .cutie img { width:100%; height:100%; object-fit:contain; display:block; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
 
-    /* responsive rules */
+    /* bobbing animation */
+    .bob {
+      animation: bob 3.6s ease-in-out infinite;
+    }
+    .bob:nth-child(2){ animation-duration: 3.2s; animation-delay: 0.2s; }
+    .bob:nth-child(3){ animation-duration: 3.8s; animation-delay: 0.6s; }
+    @keyframes bob { 0%{ transform: translateY(0) } 50%{ transform: translateY(-8px) } 100%{ transform: translateY(0) } }
+
+    /* responsive */
     @media (max-width:720px) {
       .card{ padding:16px; border-radius:12px }
       .top{ flex-direction:column; align-items:center; text-align:center; gap:12px }
@@ -222,26 +193,21 @@
       .thumb{ width:68px; height:44px }
       .links a{ padding:12px; font-size:15px }
       .buy-row{ flex-direction:column; gap:8px; align-items:center }
+      .cuties{ bottom:4px }
     }
-
     @media (max-width:420px) {
       body{ padding:10px }
       .preview-grid{ display:flex; overflow-x:auto; gap:10px; padding-bottom:6px }
       .preview-grid img{ flex:0 0 72%; height:160px }
       .thumbs{ gap:8px }
+      .cutie{ width:44px; height:44px }
+      .star-field{ width:140px; height:140px; left:6px; top:6px }
     }
   </style>
 </head>
 <body>
-  <!-- STAR FIELD (top-left) - only HTML, no CSS here -->
-  <div class="star-field" aria-hidden="true">
-    <div class="star" style="top:20px; left:40px; animation-delay:0s;"></div>
-    <div class="star" style="top:60px; left:80px; animation-delay:1.2s;"></div>
-    <div class="star" style="top:120px; left:30px; animation-delay:2.1s;"></div>
-    <div class="star" style="top:40px; left:140px; animation-delay:0.8s;"></div>
-    <div class="star" style="top:150px; left:90px; animation-delay:2.5s;"></div>
-    <div class="star" style="top:100px; left:10px; animation-delay:3.0s;"></div>
-  </div>
+  <!-- STAR FIELD (generated by JS) -->
+  <div class="star-field" aria-hidden="true"></div>
 
   <div class="card" role="main">
     <div class="top">
@@ -250,7 +216,8 @@
       </div>
 
       <div class="info">
-        <h1>SANA X RAFIA</h1>
+        <!-- combine shimmer + glitter classes -->
+        <h1><span class="shimmer glitter-text">SANA X RAFIA</span></h1>
         <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and templates. Here you can preview my work; for full downloads visit my Payhip store.</p>
 
         <div class="note">These are my own edits and presets used by me. Full downloads available on Payhip.</div>
@@ -286,6 +253,14 @@
     <footer>Made by SANA • <small style="opacity:.9">Park Jimin's gur.</small></footer>
   </div>
 
+  <!-- CUTIES: mochi and chicks at bottom center (pointer-events none so they won't block clicks) -->
+  <div class="cuties" aria-hidden="true">
+    <div class="cutie bob"><img src="mochi1.png" alt="mochi"></div>
+    <div class="cutie bob"><img src="chick1.png" alt="chick"></div>
+    <div class="cutie bob"><img src="mochi2.png" alt="mochi"></div>
+    <div class="cutie bob"><img src="chick2.png" alt="chick"></div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div id="lightbox" aria-hidden="true">
     <button id="lbClose" style="position:absolute;top:16px;right:16px;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer">✕</button>
@@ -294,16 +269,27 @@
 
   <script>
     (function(){
-      // Add subtle random delays so stars don't all twinkle exactly same time
-      document.querySelectorAll('.star').forEach((s, idx) => {
-        s.style.animationDelay = (Math.random()*3).toFixed(2) + 's';
-        // small random size variation
-        const size = 3 + Math.round(Math.random()*4);
+      // --- STARS: generate a nice star field (random positions, sizes, delays)
+      const starField = document.querySelector('.star-field');
+      const STAR_COUNT = 22; // increase for more sparkle
+      for(let i=0;i<STAR_COUNT;i++){
+        const s = document.createElement('div');
+        s.className = 'star';
+        // random position within field
+        const x = Math.random()*100;
+        const y = Math.random()*100;
+        s.style.left = x + '%';
+        s.style.top = y + '%';
+        // random size
+        const size = 2 + Math.floor(Math.random()*5); // 2..6
         s.style.width = size + 'px';
         s.style.height = size + 'px';
-      });
+        // random delay
+        s.style.animationDelay = (Math.random()*3).toFixed(2) + 's';
+        starField.appendChild(s);
+      }
 
-      // PRESETS (owner uploads these to repo)
+      // PRESETS thumbnails (owner-managed)
       const PRESETS = ['bg1.jpg','bg2.jpg','bg3.jpg'];
       const thumbsEl = document.getElementById('thumbs');
       PRESETS.forEach((fn,i)=>{
@@ -318,12 +304,11 @@
         thumbsEl.appendChild(b);
       });
 
-      // Lightbox interactions
+      // Lightbox interactions for previews
       const previewGrid = document.getElementById('previewGrid');
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbClose = document.getElementById('lbClose');
-
       previewGrid.querySelectorAll('img').forEach(img=>{
         img.addEventListener('click', ()=> {
           lbImg.src = img.src;
@@ -332,7 +317,6 @@
           document.body.style.overflow = 'hidden';
         });
       });
-
       function closeLb(){ lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; document.body.style.overflow=''; }
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', (e)=> { if(e.target === lb) closeLb(); });
@@ -343,21 +327,11 @@
         t.setAttribute('tabindex','0');
         t.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' ') document.body.style.backgroundImage = `url("${PRESETS[i]}")`; });
       });
+
+      // small: ensure shimmer+glitter text layering doesn't overflow
+      // (no-op but keeps things stable)
+      document.querySelectorAll('.glitter-text').forEach(el => el.style.position = 'relative');
     })();
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
