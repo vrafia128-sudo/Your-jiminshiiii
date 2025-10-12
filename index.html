@@ -6,7 +6,7 @@
   <title>SANA X RAFIA — Edits & Previews</title>
 
   <style>
-    /* base reset */
+    /* ---------- BASE ---------- */
     *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial}
     html,body{height:100%}
     body{
@@ -19,21 +19,59 @@
       padding:18px;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
     }
 
-    /* page container */
+    /* ---------- STAR FIELD (top-left subtle sparkles) ---------- */
+    /* placed behind the card (z-index:1) */
+    .star-field {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .star {
+      position: absolute;
+      background: radial-gradient(circle, #fff 0%, rgba(255,220,240,0.9) 35%, transparent 60%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s infinite ease-in-out;
+      transform-origin: center;
+      filter: drop-shadow(0 0 6px rgba(255,180,220,0.12));
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(.6) translateY(0); }
+      40% { opacity: 1; transform: scale(1.05) translateY(-2px); }
+      80% { opacity: 0.35; transform: scale(.95) translateY(1px); }
+    }
+    /* subtle drift of whole field */
+    .star-field { animation: drift 12s linear infinite alternate; }
+    @keyframes drift { 0% { transform: translate(0,0) } 100% { transform: translate(8px,8px) } }
+
+    /* reduce intensity on very small screens */
+    @media (max-width:420px){
+      .star-field{ opacity:0.9; transform: translateZ(0); width:160px; height:160px; }
+      .star { width:3px; height:3px; }
+    }
+
+    /* ---------- CARD / LAYOUT ---------- */
     .card{
       width:100%;
       max-width:920px;
-      background: rgba(10,10,12,0.72);
+      background: rgba(10,10,12,0.80);
       border-radius:14px;
       padding:20px;
       box-shadow: 0 10px 40px rgba(0,0,0,0.6);
       position:relative;
-      overflow:hidden;
+      z-index:2; /* above the star field */
     }
 
-    /* top row: avatar + info */
     .top {
       display:flex;
       gap:18px;
@@ -49,7 +87,7 @@
       flex:0 0 auto;
       border:3px solid rgba(255,255,255,0.06);
       background:linear-gradient(180deg,#222,#111);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
     }
     .avatar img {
       width:100%;
@@ -58,20 +96,14 @@
       display:block;
     }
 
-    .info { flex:1; min-width:0 }
-   h1 {
-  font-size: 24px;
-  background: linear-gradient(90deg, #ff9ad8, #ffd0ea, #ff9ad8);
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: shine 3s linear infinite;
-  background-size: 200% auto;
-}
-@keyframes shine {
-  0% { background-position: 200% center; }
-  100% { background-position: 0 center; }
-}
-
+    .info { flex:1; min-width:0; }
+    h1 {
+      font-size:20px;
+      color:#ffd0ea;
+      margin-bottom:6px;
+      line-height:1.05;
+      letter-spacing:0.2px;
+    }
     p.bio {
       color:#d6d4dd;
       font-size:15px;
@@ -80,7 +112,6 @@
       word-wrap:break-word;
     }
 
-    /* small read-only note */
     .note {
       display:inline-block;
       background: rgba(255,255,255,0.02);
@@ -91,7 +122,6 @@
       border:1px solid rgba(255,255,255,0.02);
     }
 
-    /* thumbnails (background presets) */
     .thumbs {
       display:flex;
       gap:10px;
@@ -109,9 +139,8 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.35);
       flex:0 0 auto;
     }
-    .thumb img { width:100%;height:100%;object-fit:cover;display:block }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
 
-    /* links area */
     .links {
       display:grid;
       gap:10px;
@@ -130,15 +159,8 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.25);
     }
 
-    /* preview gallery */
-    .previews {
-      margin-top:18px;
-    }
-    .previews h2 {
-      color:#ffd0ea;
-      font-size:18px;
-      margin-bottom:8px;
-    }
+    .previews { margin-top:18px; }
+    .previews h2 { color:#ffd0ea; font-size:18px; margin-bottom:8px; }
     .preview-grid {
       display:grid;
       grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
@@ -159,7 +181,6 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
-    /* buy button style */
     .buy-row {
       margin-top:12px;
       display:flex;
@@ -185,24 +206,9 @@
       box-shadow: 0 10px 24px rgba(255,77,166,0.12);
     }
 
-    footer {
-      margin-top:20px;
-      color:#cfcfd6;
-      font-size:13px;
-      text-align:center;
-    }
+    footer { margin-top:20px; color:#cfcfd6; font-size:13px; text-align:center; }
 
-    /* lightbox for preview images */
-    #lightbox {
-      position:fixed;
-      inset:0;
-      display:none;
-      align-items:center;
-      justify-content:center;
-      background:rgba(0,0,0,0.88);
-      z-index:2000;
-      padding:18px;
-    }
+    #lightbox { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.88); z-index:2000; padding:18px; }
     #lightbox img { max-width:100%; max-height:90vh; border-radius:10px; }
 
     /* responsive rules */
@@ -225,61 +231,29 @@
       .thumbs{ gap:8px }
     }
   </style>
-/* ---------------- STAR GLITTER EFFECT (Top-Left Corner) ---------------- */
-.star-field {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 220px;       /* area of glitter */
-  height: 220px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 999;       /* sits above background */
-}
-
-.star {
-  position: absolute;
-  background: radial-gradient(circle, #fff 0%, rgba(255,192,203,0.7) 40%, transparent 80%);
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  opacity: 0;
-  animation: twinkle 3s infinite ease-in-out;
-}
-
-/* random twinkling motion */
-@keyframes twinkle {
-  0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
-  50% { opacity: 1; transform: scale(1.1) translateY(-3px); }
-}
 </head>
-<body><!-- Sparkling glitter stars in top-left -->
-<div class="star-field">
-  <div class="star" style="top:20px; left:40px; animation-delay:0s;"></div>
-  <div class="star" style="top:60px; left:80px; animation-delay:1.2s;"></div>
-  <div class="star" style="top:120px; left:30px; animation-delay:2.1s;"></div>
-  <div class="star" style="top:40px; left:140px; animation-delay:0.8s;"></div>
-  <div class="star" style="top:150px; left:90px; animation-delay:2.5s;"></div>
-  <div class="star" style="top:100px; left:10px; animation-delay:3.0s;"></div>
-</div>
-.star-field { animation: drift 10s linear infinite alternate; }
-@keyframes drift {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(10px, 10px); }
-}
+<body>
+  <!-- STAR FIELD (top-left) - only HTML, no CSS here -->
+  <div class="star-field" aria-hidden="true">
+    <div class="star" style="top:20px; left:40px; animation-delay:0s;"></div>
+    <div class="star" style="top:60px; left:80px; animation-delay:1.2s;"></div>
+    <div class="star" style="top:120px; left:30px; animation-delay:2.1s;"></div>
+    <div class="star" style="top:40px; left:140px; animation-delay:0.8s;"></div>
+    <div class="star" style="top:150px; left:90px; animation-delay:2.5s;"></div>
+    <div class="star" style="top:100px; left:10px; animation-delay:3.0s;"></div>
+  </div>
 
   <div class="card" role="main">
     <div class="top">
       <div class="avatar" aria-hidden="false">
-        <!-- Replace profile.jpg with your uploaded file -->
         <img src="profile.jpg" alt="Sana profile image">
       </div>
 
       <div class="info">
         <h1>SANA X RAFIA</h1>
-        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and templates in this page you will find what exacty you are looking for .</p>
+        <p class="bio">Hi — I’m SANA. I create edits, After Effects presets and templates. Here you can preview my work; for full downloads visit my Payhip store.</p>
 
-        <div class="note">these are my own created and used stufffs i often use them in my edits to save my precious time.</div>
+        <div class="note">These are my own edits and presets used by me. Full downloads available on Payhip.</div>
 
         <div class="thumbs" id="thumbs" aria-hidden="false"></div>
       </div>
@@ -320,12 +294,18 @@
 
   <script>
     (function(){
-      // preset filenames (owner uploads these to repo root)
+      // Add subtle random delays so stars don't all twinkle exactly same time
+      document.querySelectorAll('.star').forEach((s, idx) => {
+        s.style.animationDelay = (Math.random()*3).toFixed(2) + 's';
+        // small random size variation
+        const size = 3 + Math.round(Math.random()*4);
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+      });
+
+      // PRESETS (owner uploads these to repo)
       const PRESETS = ['bg1.jpg','bg2.jpg','bg3.jpg'];
       const thumbsEl = document.getElementById('thumbs');
-      const previewGrid = document.getElementById('previewGrid');
-
-      // add small preset thumbnails (preview-only)
       PRESETS.forEach((fn,i)=>{
         const b = document.createElement('button');
         b.className = 'thumb';
@@ -338,32 +318,27 @@
         thumbsEl.appendChild(b);
       });
 
-      // lightbox interactions
+      // Lightbox interactions
+      const previewGrid = document.getElementById('previewGrid');
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lbImg');
       const lbClose = document.getElementById('lbClose');
 
-      function openLightbox(src, alt='') {
-        lbImg.src = src;
-        lbImg.alt = alt;
-        lb.style.display = 'flex';
-        lb.setAttribute('aria-hidden','false');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeLightbox(){
-        lb.style.display = 'none';
-        lb.setAttribute('aria-hidden','true');
-        lbImg.src = '';
-        document.body.style.overflow = '';
-      }
       previewGrid.querySelectorAll('img').forEach(img=>{
-        img.addEventListener('click', ()=> openLightbox(img.src, img.alt));
+        img.addEventListener('click', ()=> {
+          lbImg.src = img.src;
+          lb.style.display = 'flex';
+          lb.setAttribute('aria-hidden','false');
+          document.body.style.overflow = 'hidden';
+        });
       });
-      lbClose.addEventListener('click', closeLightbox);
-      lb.addEventListener('click', (e)=> { if(e.target === lb) closeLightbox(); });
-      document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeLightbox(); });
 
-      // accessibility: keyboard focus for thumbs
+      function closeLb(){ lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; document.body.style.overflow=''; }
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e)=> { if(e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeLb(); });
+
+      // keyboard access for thumbs
       Array.from(document.querySelectorAll('.thumb')).forEach((t,i)=>{
         t.setAttribute('tabindex','0');
         t.addEventListener('keydown', (ev)=>{ if(ev.key === 'Enter' || ev.key === ' ') document.body.style.backgroundImage = `url("${PRESETS[i]}")`; });
@@ -372,6 +347,7 @@
   </script>
 </body>
 </html>
+
 
 
 
