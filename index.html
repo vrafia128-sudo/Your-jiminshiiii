@@ -225,8 +225,49 @@
       .thumbs{ gap:8px }
     }
   </style>
+/* ---------------- STAR GLITTER EFFECT (Top-Left Corner) ---------------- */
+.star-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 220px;       /* area of glitter */
+  height: 220px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;       /* sits above background */
+}
+
+.star {
+  position: absolute;
+  background: radial-gradient(circle, #fff 0%, rgba(255,192,203,0.7) 40%, transparent 80%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+/* random twinkling motion */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+  50% { opacity: 1; transform: scale(1.1) translateY(-3px); }
+}
 </head>
-<body>
+<body><!-- Sparkling glitter stars in top-left -->
+<div class="star-field">
+  <div class="star" style="top:20px; left:40px; animation-delay:0s;"></div>
+  <div class="star" style="top:60px; left:80px; animation-delay:1.2s;"></div>
+  <div class="star" style="top:120px; left:30px; animation-delay:2.1s;"></div>
+  <div class="star" style="top:40px; left:140px; animation-delay:0.8s;"></div>
+  <div class="star" style="top:150px; left:90px; animation-delay:2.5s;"></div>
+  <div class="star" style="top:100px; left:10px; animation-delay:3.0s;"></div>
+</div>
+.star-field { animation: drift 10s linear infinite alternate; }
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(10px, 10px); }
+}
+
   <div class="card" role="main">
     <div class="top">
       <div class="avatar" aria-hidden="false">
@@ -331,6 +372,7 @@
   </script>
 </body>
 </html>
+
 
 
 
