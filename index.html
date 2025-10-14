@@ -233,22 +233,58 @@
       <a href="https://youtube.com/@Mafiabitch-ot7SanaKhan" target="_blank" rel="noopener">YouTube</a>
     </div>
 
-    <section class="previews" aria-label="previews section">
-      <h2>✨ Edits & presets (Previews)</h2>
-      <p style="color:#d6d4dd;font-size:14px;margin-bottom:12px">Tap any preview to enlarge. For full downloads & purchases, click the Payhip link below.</p>
+   <!-- === PREVIEWS (keeps thumbnails, removes the word "Previews") === -->
+<section class="previews" aria-label="edits and posters">
+  <h2>✨ Edits & Posters</h2>
+  <p style="color:#d6d4dd;font-size:14px;margin-bottom:12px">
+    Tap any thumbnail to enlarge. Scroll down to view full-size poster previews below.
+  </p>
 
-      <div class="preview-grid" id="previewGrid">
-        <img src="preview1.jpg" alt="Preview 1" onerror="this.style.display='none'">
-        <img src="preview2.jpg" alt="Preview 2" onerror="this.style.display='none'">
-        <img src="preview3.jpg" alt="Preview 3" onerror="this.style.display='none'">
-        <img src="poster1.jpg" alt="Poster 1" onerror="this.style.display='none'">
-      </div>
+  <!-- small thumbnail grid (keeps your existing thumbnails) -->
+  <div class="preview-grid" id="previewGrid">
+    <img src="preview1.jpg" alt="Preview 1" onerror="this.style.display='none'">
+    <img src="preview2.jpg" alt="Preview 2" onerror="this.style.display='none'">
+    <img src="preview3.jpg" alt="Preview 3" onerror="this.style.display='none'">
+    <img src="poster1.jpg"  alt="Poster 1"  onerror="this.style.display='none'">
+  </div>
 
-      <div class="buy-row">
-        <div class="price">Starting From $1</div>
-        <a class="buy-btn" href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">View More on Payhip →</a>
-      </div>
-    </section>
+  <div class="buy-row">
+    <div class="price">Starting From $1</div>
+    <a class="buy-btn" href="https://payhip.com/YOURSHOP" target="_blank" rel="noopener">View More on Payhip →</a>
+  </div>
+</section>
+
+<!-- === FULL POSTER GALLERY (large posters shown when scrolling) === -->
+<section class="full-gallery" aria-label="full poster gallery" style="margin-top:22px;">
+  <!-- Replace poster filenames with your exact uploaded filenames -->
+  <figure class="poster">
+    <img src="poster1.jpg" alt="Poster 1" loading="lazy">
+    <figcaption>Poster title or short caption (optional)</figcaption>
+  </figure>
+
+  <figure class="poster">
+    <img src="poster2.jpg" alt="Poster 2" loading="lazy">
+    <figcaption>Poster title or short caption (optional)</figcaption>
+  </figure>
+
+  <figure class="poster">
+    <img src="poster3.jpg" alt="Poster 3" loading="lazy">
+    <figcaption>Poster title or short caption (optional)</figcaption>
+  </figure>
+</section>
+
+<!-- small CSS for the full gallery (if your file already has a style tag, paste inside it) -->
+<style>
+  .full-gallery { max-width:920px; margin:18px auto 0; display:block; }
+  .full-gallery .poster { margin: 12px 0; border-radius:12px; overflow:hidden; background: rgba(0,0,0,0.06); padding:6px; }
+  .full-gallery .poster img { width:100%; height:auto; display:block; border-radius:8px; box-shadow:0 10px 28px rgba(0,0,0,0.45); cursor:pointer; }
+  .full-gallery .poster figcaption { color:#dcdce2; font-size:13px; padding:8px 6px; text-align:center; }
+  @media (max-width:420px){
+    .full-gallery .poster img{ border-radius:8px; }
+    .full-gallery .poster figcaption{ font-size:12px; padding:6px; }
+  }
+</style>
+
 
     <footer>Made by SANA • <small style="opacity:.9">Park Jimin's gurl.</small></footer>
   </div>
@@ -317,6 +353,18 @@
           document.body.style.overflow = 'hidden';
         });
       });
+     // Make full-gallery images open the same lightbox
+document.querySelectorAll('.full-gallery .poster img').forEach(img => {
+  img.addEventListener('click', () => {
+    const lbImg = document.getElementById('lbImg');
+    const lb = document.getElementById('lightbox');
+    lbImg.src = img.src;
+    lb.style.display = 'flex';
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
       function closeLb(){ lb.style.display='none'; lb.setAttribute('aria-hidden','true'); lbImg.src=''; document.body.style.overflow=''; }
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', (e)=> { if(e.target === lb) closeLb(); });
@@ -335,6 +383,7 @@
   </script>
 </body>
 </html>
+
 
 
 
